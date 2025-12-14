@@ -1,7 +1,7 @@
 Source: ev3-systemd
 Priority: optional
 Maintainer: David Lechner <david@lechnology.com>
-Build-Depends: debhelper (>= 12~)
+Build-Depends: debhelper (>= 13~)
 Standards-Version: 4.3.0
 Section: embedded
 Homepage: http://www.ev3dev.org
