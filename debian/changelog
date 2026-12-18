@@ -3,6 +3,7 @@ ev3-systemd (6.0.1) UNRELEASED; urgency=medium
   [ Project516 ]
   * ev3-uart: read the line discipline number from the kernel.
   * Keep USB and UART sensor services running after a daemon-reload.
+  * Target Debian trixie: debhelper compat 13, Standards-Version 4.7.2.
 
   [ David Lechner ]
   * ev3-usb: don't mount the boot partition to read an option that is
