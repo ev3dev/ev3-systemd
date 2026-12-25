@@ -1,7 +1,12 @@
 ev3-systemd (6.0.1) UNRELEASED; urgency=medium
 
+  [ Project516 ]
   * ev3-uart: read the line discipline number from the kernel.
   * Keep USB and UART sensor services running after a daemon-reload.
+
+  [ David Lechner ]
+  * ev3-usb: don't mount the boot partition to read an option that is
+    not used.
 
  -- Project516 <138796702+Project516@users.noreply.github.com>  Thu, 24 Dec 2026 23:11:24 -0600
 
