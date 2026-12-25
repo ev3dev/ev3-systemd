@@ -7,6 +7,8 @@ ev3-systemd (6.0.1) UNRELEASED; urgency=medium
   [ David Lechner ]
   * ev3-usb: don't mount the boot partition to read an option that is
     not used.
+  * Remove ev3-bluetooth.service. The kernel sets up Bluetooth by itself
+    now.
 
  -- Project516 <138796702+Project516@users.noreply.github.com>  Thu, 24 Dec 2026 23:11:24 -0600
 

@@ -19,6 +19,5 @@ override_dh_installsystemd:
 	# Restarting could cause us to lose network connection, which would kill
 	# the upgrade if it was running from a remote terminal.
 	dh_installsystemd --no-restart-after-upgrade --no-restart-on-upgrade --no-start --name=ev3-usb@
-	dh_installsystemd --no-restart-after-upgrade --no-restart-on-upgrade --no-start --name=ev3-bluetooth
 	dh_installsystemd --name=ev3-uart@
 	dh_installsystemd --name=ev3-leds

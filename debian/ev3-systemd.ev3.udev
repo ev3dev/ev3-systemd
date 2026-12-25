@@ -1,9 +1,5 @@
 # This file is part of the ev3-systemd package
 
-# LEGO MINDSTORMS EV3 built-in bluetooth
-KERNEL=="legoev3-bluetooth", ACTION!="remove", TAG+="systemd", \
-    ENV{SYSTEMD_WANTS}="ev3-bluetooth.service"
-
 # Create symlink for I2C adapters to match EV3 input ports
 KERNEL=="i2c-3", SYMLINK+="i2c-in1"
 KERNEL=="i2c-4", SYMLINK+="i2c-in2"
