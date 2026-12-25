@@ -32,5 +32,8 @@ uart_port="$(echo "$base_name" | grep -o 'ev3-ports:in[1-4]' )"
 modprobe -q ev3_uart_sensor_ld || true
 ldisc="$(awk '$1 == "n_legoev3" { print $2 }' /proc/tty/ldiscs)"
 
+tty="/dev/tty_$uart_port"
+[ -e "$tty" ] || udevadm wait --timeout=60 "$tty"
+
 # launch the line discipline
-exec /usr/sbin/ldattach "${ldisc:-29}" "/dev/tty_$uart_port"
+exec /usr/sbin/ldattach "${ldisc:-29}" "$tty"
