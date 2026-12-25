@@ -3,8 +3,6 @@
 [Unit]
 Description=LEGO MINDSTORMS EV3 UART Sensors
 BindsTo=%i.device
-Wants=systemd-udev-settle.service
-After=systemd-udev-settle.service
 
 [Service]
 Type=forking
