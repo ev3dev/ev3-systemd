@@ -11,6 +11,9 @@ Conflicts=ev3-usb.service
 [Service]
 Type=oneshot
 RemainAfterExit=yes
+# ev3-usb.sh mounts the boot partition for a moment. If systemd sees the unmount
+# before udev has announced the partition, mounting /boot/flash fails.
+PrivateMounts=yes
 ExecStart=/usr/share/ev3-systemd/ev3-usb.sh up %i
 ExecStop=/usr/share/ev3-systemd/ev3-usb.sh down %i
 
