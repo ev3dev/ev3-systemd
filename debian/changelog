@@ -1,4 +1,4 @@
-ev3-systemd (6.0.1) UNRELEASED; urgency=medium
+ev3-systemd (6.0.1) trixie; urgency=medium
 
   [ Project516 ]
   * ev3-uart: read the line discipline number from the kernel.
