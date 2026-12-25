@@ -1,7 +1,7 @@
 # This file is part of the ev3-systemd package
 
 # LEGO MINDSTORMS EV3 built-in bluetooth
-KERNEL=="legoev3-bluetooth", ACTION=="add", TAG+="systemd", \
+KERNEL=="legoev3-bluetooth", ACTION!="remove", TAG+="systemd", \
     ENV{SYSTEMD_WANTS}="ev3-bluetooth.service"
 
 # Create symlink for I2C adapters to match EV3 input ports
@@ -17,16 +17,15 @@ KERNEL=="ttySU1", SYMLINK+="tty_ev3-ports:in3"
 KERNEL=="ttySU0", SYMLINK+="tty_ev3-ports:in4"
 
 # Start EV3 UART sensor line discipline when UART sensor is connected
-SUBSYSTEMS=="lego", ENV{DEVTYPE}=="ev3-uart-host", ACTION=="add", TAG+="systemd", \
+SUBSYSTEMS=="lego", ENV{DEVTYPE}=="ev3-uart-host", ACTION!="remove", TAG+="systemd", \
     ENV{SYSTEMD_WANTS}="ev3-uart@.service"
 
 # Give permission for uinput to input group
 KERNEL=="uinput", GROUP="input"
 
 # USB Gadget device
-SUBSYSTEM=="udc", ACTION=="add", TAG+="systemd", \
-    ENV{SYSTEMD_WANTS}="ev3-usb@$kernel.service", \
-    ENV{SYSTEMD_ALIAS}="/sys/subsystem/udc/devices/$kernel"
+SUBSYSTEM=="udc", ACTION!="remove", TAG+="systemd", \
+    ENV{SYSTEMD_WANTS}="ev3-usb@$kernel.service"
 
 # Set permissions so ev3dev group can control gpios
 SUBSYSTEM=="gpio", ACTION=="add", \
