@@ -19,7 +19,7 @@
 #include <unistd.h>
 
 #define GADGET "/sys/kernel/config/usb_gadget/ev3dev"
-#define BOARD_INFO "/sys/class/board-info/board0/uevent"
+#define SERIAL_NUMBER "/proc/device-tree/serial-number"
 
 // Paths are relative to GADGET, except for the targets of links.
 
@@ -61,26 +61,21 @@ static void remove_link(const char *path)
 }
 
 // The serial number is the MAC address of the Bluetooth chip without colons,
-// as in the LEGO firmware.
+// as in the LEGO firmware. U-Boot adds it to the device tree.
 static void read_serial(char serial[13])
 {
-	char line[128];
-	FILE *file = fopen(BOARD_INFO, "re");
+	int fd = open(SERIAL_NUMBER, O_RDONLY | O_CLOEXEC);
 
-	while (file && fgets(line, sizeof(line), file)) {
-		if (sscanf(line, "BOARD_INFO_SERIAL_NUM=%12[0-9A-F]", serial) == 1 &&
-		    strlen(serial) == 12) {
-			fclose(file);
-			return;
-		}
+	// It ends with a null character.
+	if (fd < 0 || read(fd, serial, 13) != 13 || serial[12] ||
+	    strspn(serial, "0123456789ABCDEF") != 12) {
+		// USB can be the only connection to the EV3, so it has to work anyway.
+		warnx("%s: no serial number", SERIAL_NUMBER);
+		strcpy(serial, "000000000000");
 	}
 
-	if (file)
-		fclose(file);
-
-	// USB can be the only connection to the EV3, so it has to work anyway.
-	warnx("%s: no serial number", BOARD_INFO);
-	strcpy(serial, "000000000000");
+	if (fd >= 0)
+		close(fd);
 }
 
 // Makes a MAC address from the serial number with another first number. The
