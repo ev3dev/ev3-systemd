@@ -24,5 +24,4 @@ SUBSYSTEM=="udc", ACTION!="remove", TAG+="systemd", \
     ENV{SYSTEMD_WANTS}="ev3-usb@$kernel.service"
 
 # Set permissions so ev3dev group can control gpios
-SUBSYSTEM=="gpio", ACTION=="add", \
-    RUN+="/usr/bin/find /sys$devpath -type f -exec /bin/chmod g+u {} + -exec /bin/chown :ev3dev {} +"
+SUBSYSTEM=="gpio", ACTION=="add", RUN+="ev3dev-permissions /sys$devpath"
