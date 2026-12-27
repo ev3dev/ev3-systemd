@@ -4,10 +4,6 @@ Files: *
 Copyright: 2014 David Lechner <david@lechnology.com>
 License: GPL-3.0+
 
-Files: scripts/ev3-start-uart.sh
-Copyright: 2020 Jakub Vanek <linuxtardis@gmail.com>
-License: GPL-3.0+
-
 Files: Makefile src/*
 Copyright: 2015, 2017, 2026 David Lechner <david@lechnology.com>
 License: Expat

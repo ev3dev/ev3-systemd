@@ -13,8 +13,14 @@ KERNEL=="ttySU1", SYMLINK+="tty_ev3-ports:in3"
 KERNEL=="ttySU0", SYMLINK+="tty_ev3-ports:in4"
 
 # Start EV3 UART sensor line discipline when UART sensor is connected
-SUBSYSTEMS=="lego", ENV{DEVTYPE}=="ev3-uart-host", ACTION!="remove", TAG+="systemd", \
-    ENV{SYSTEMD_WANTS}="ev3-uart@.service"
+KERNEL=="ev3-ports:in1:ev3-uart-host", ACTION!="remove", TAG+="systemd", \
+    ENV{SYSTEMD_ALIAS}="/lego/uart/in1", ENV{SYSTEMD_WANTS}="ev3-uart@in1.service"
+KERNEL=="ev3-ports:in2:ev3-uart-host", ACTION!="remove", TAG+="systemd", \
+    ENV{SYSTEMD_ALIAS}="/lego/uart/in2", ENV{SYSTEMD_WANTS}="ev3-uart@in2.service"
+KERNEL=="ev3-ports:in3:ev3-uart-host", ACTION!="remove", TAG+="systemd", \
+    ENV{SYSTEMD_ALIAS}="/lego/uart/in3", ENV{SYSTEMD_WANTS}="ev3-uart@in3.service"
+KERNEL=="ev3-ports:in4:ev3-uart-host", ACTION!="remove", TAG+="systemd", \
+    ENV{SYSTEMD_ALIAS}="/lego/uart/in4", ENV{SYSTEMD_WANTS}="ev3-uart@in4.service"
 
 # Give permission for uinput to input group
 KERNEL=="uinput", GROUP="input"

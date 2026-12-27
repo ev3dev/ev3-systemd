@@ -1,2 +1,1 @@
 modules/* /lib/modules-load.d
-scripts/* /usr/share/ev3-systemd

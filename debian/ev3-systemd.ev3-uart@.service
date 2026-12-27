@@ -1,9 +1,12 @@
 # This file is part of the ev3-systemd package
 
 [Unit]
-Description=LEGO MINDSTORMS EV3 UART Sensors
-BindsTo=%i.device
+Description=LEGO MINDSTORMS EV3 UART sensor on port %i
+# the sensor (see the udev rules) and the serial port
+BindsTo=lego-uart-%i.device dev-tty_ev3\x2dports:%i.device
+After=lego-uart-%i.device dev-tty_ev3\x2dports:%i.device
 
 [Service]
 Type=forking
-ExecStart=/usr/share/ev3-systemd/ev3-start-uart.sh %I
+# 29 is the line discipline of the ev3_uart_sensor_ld kernel module
+ExecStart=/usr/sbin/ldattach 29 /dev/tty_ev3-ports:%i
