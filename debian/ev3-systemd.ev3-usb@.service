@@ -10,8 +10,8 @@ Conflicts=ev3-usb.service
 [Service]
 Type=oneshot
 RemainAfterExit=yes
-ExecStart=/usr/share/ev3-systemd/ev3-usb.sh up %i
-ExecStop=/usr/share/ev3-systemd/ev3-usb.sh down %i
+ExecStart=/usr/libexec/ev3-usb up %i
+ExecStop=/usr/libexec/ev3-usb down
 
 [Install]
 WantedBy=network.target
