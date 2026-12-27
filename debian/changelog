@@ -1,3 +1,18 @@
+ev3-systemd (6.1.0) trixie; urgency=medium
+
+  [ Project516 ]
+  * ev3-uart: wait for the serial port instead of all udev events.
+
+  [ David Lechner ]
+  * udev: use ev3dev-permissions to set the GPIO permissions faster.
+  * ev3-usb: replace the script by a faster program.
+  * ev3-usb: read the serial number from the device tree.
+  * ev3-uart: start ldattach directly instead of using a script. After the
+    upgrade, UART sensors stop until they are plugged in again or the EV3
+    is restarted.
+
+ -- David Lechner <david@lechnology.com>  Sun, 27 Dec 2026 13:39:24 -0600
+
 ev3-systemd (6.0.1) trixie; urgency=medium
 
   [ Project516 ]
