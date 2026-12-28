@@ -1,3 +1,14 @@
+ev3-systemd (6.2.0) trixie; urgency=medium
+
+  * Announce devices to udev in this order: what brickman needs, motors and
+    sensors, everything else. The network starts after the sensors.
+  * Limit udev to two processes.
+  * Do not load the US keyboard layout during startup.
+  * Keep the log on the SD card and limit its size to 256 MB.
+  * ev3-usb: remove the conflict with the old service name.
+
+ -- David Lechner <david@lechnology.com>  Sun, 27 Dec 2026 20:28:08 -0600
+
 ev3-systemd (6.1.0) trixie; urgency=medium
 
   [ Project516 ]
