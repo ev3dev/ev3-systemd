@@ -1,0 +1,21 @@
+# systemd-udev-trigger.service only announces the devices that brickman needs, see
+# its drop-in ev3.conf. This service announces motors and sensors when brickman is
+# on the screen. ev3-udev-trigger-rest.service does the others after that.
+#
+# Programs can use motors and ports only when they belong to the ev3dev group.
+# The udev rule starts three processes for each device, so the first command does
+# all of them at once. udevadm settle waits until the sensors are set up, because
+# the network and other services would slow this down.
+[Unit]
+Description=Announce motors and sensors to udev
+After=systemd-udev-trigger.service brickman.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=-/bin/sh -c 'exec find /sys/devices/platform/ev3-ports/*/lego-port -type f -exec chmod g+u {} + -exec chown :ev3dev {} +'
+ExecStart=-udevadm trigger --type=devices --action=add --subsystem-match=lego --subsystem-match=lego-port --subsystem-match=lego-sensor --subsystem-match=tacho-motor --subsystem-match=dc-motor --subsystem-match=servo-motor --subsystem-match=leds
+ExecStart=-udevadm settle --timeout=60
+
+[Install]
+WantedBy=multi-user.target

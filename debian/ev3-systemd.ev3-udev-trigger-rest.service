@@ -1,0 +1,18 @@
+# systemd's own systemd-udev-trigger.service also announces every kernel module,
+# bus, driver and spare text console, which is over half of all events. Of these,
+# only the block module is needed: its udev rule makes the kernel check every 2
+# seconds if there is a new card in a USB card reader. That is the first command.
+# The second one announces the devices. No udev rule uses the last four
+# subsystems.
+[Unit]
+Description=Announce the remaining devices to udev
+After=ev3-udev-trigger.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=-udevadm trigger --type=subsystems --action=add --subsystem-match=module --sysname-match=block
+ExecStart=-udevadm trigger --type=devices --action=add --prioritized-subsystem=net --subsystem-nomatch=lego --subsystem-nomatch=lego-port --subsystem-nomatch=lego-sensor --subsystem-nomatch=tacho-motor --subsystem-nomatch=dc-motor --subsystem-nomatch=servo-motor --subsystem-nomatch=leds --subsystem-nomatch=tty --subsystem-nomatch=block --subsystem-nomatch=input --subsystem-nomatch=graphics --subsystem-nomatch=drm --subsystem-nomatch=dma --subsystem-nomatch=genpd_provider --subsystem-nomatch=devlink --subsystem-nomatch=bdi
+
+[Install]
+WantedBy=multi-user.target
