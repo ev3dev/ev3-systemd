@@ -6,8 +6,6 @@ ConditionPathIsDirectory=/sys/kernel/config/usb_gadget
 # Leave the CPU to brickman, motors and sensors until they are ready.
 After=brickman.service ev3-udev-trigger.service
 Before=network.target
-# this is the old service name
-Conflicts=ev3-usb.service
 
 [Service]
 Type=oneshot
